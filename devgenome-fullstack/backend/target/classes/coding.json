@@ -1,0 +1,35 @@
+[
+ {
+  "id": "c1",
+  "level": 1,
+  "prompt": "Return the largest number in a non-empty array.",
+  "args": [
+   "[[1,5,2]]"
+  ],
+  "expected": [
+   "5"
+  ]
+ },
+ {
+  "id": "c3",
+  "level": 2,
+  "prompt": "Return the last character of a non-empty string.",
+  "args": [
+   "[\"abc\"]"
+  ],
+  "expected": [
+   "\"c\""
+  ]
+ },
+ {
+  "id": "c5",
+  "level": 3,
+  "prompt": "Return the number of vowels (a, e, i, o, u) in a lowercase string.",
+  "args": [
+   "[\"banana\"]"
+  ],
+  "expected": [
+   "3"
+  ]
+ }
+]

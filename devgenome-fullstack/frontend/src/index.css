@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dna-bg text-slate-200 font-sans antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-white;
+  }
+
+  ::selection {
+    @apply bg-dna-accent/40;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-dna-accentSoft;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full bg-dna-bg border border-dna-panelBorder rounded-lg px-4 py-3 text-sm text-white
+           placeholder:text-slate-500 transition-colors focus:border-dna-accent outline-none;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-dna-accent hover:bg-dna-accentDark
+           disabled:opacity-50 disabled:cursor-not-allowed transition-colors px-5 py-3 text-sm font-semibold text-white;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-dna-panelBorder
+           hover:border-dna-accent/60 hover:bg-dna-raised transition-colors px-3.5 py-2 text-sm font-medium text-slate-200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

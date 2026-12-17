@@ -1,0 +1,76 @@
+spring:
+  config:
+    import: optional:file:./mail.properties
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+  application:
+    name: devgenome-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/devgenome
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope:
+              - read:user
+              - repo
+        provider:
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
+            user-name-attribute: login
+
+server:
+  port: 8080
+
+devgenome:
+  quiz-dir: ${QUIZ_DIR:private}
+  admins: ${ADMINS:}
+  recruiters: ${RECRUITERS:}
+  judge0:
+    url: ${JUDGE0_URL:}
+    key: ${JUDGE0_KEY:}
+  app-url: ${APP_URL:http://localhost:5173}
+  mail:
+    from: ${MAIL_FROM:${spring.mail.username}}
+  clone:
+    workspace-dir: ${CLONE_WORKSPACE:/tmp/devgenome-clones}
+  github:
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:changeme}
+    # Optional. Lets the server read PUBLIC data for "analyze a link" at 5000 req/hr
+    # instead of 60. Create a token with NO scopes at github.com/settings/tokens.
+    api-token: ${GITHUB_API_TOKEN:}
+  link-analysis:
+    max-repos: 100              # repos analysed per profile link (most recently pushed first)
+    max-repo-size-kb: 1048576   # skip repos bigger than 1 GB (GitHub reports size in KB)
+    max-batch-links: 200        # repository links accepted in one "paste many repos" batch
+    cache-hours: 6              # reuse saved results for this long before re-cloning
+  analysis:
+    # How many repositories are cloned/analysed at the same time. The rest wait in a queue.
+    # Raise only if the server has the CPU, RAM and disk for it.
+    concurrency: 4
+    queue-capacity: 500

@@ -1,0 +1,4 @@
+com\devgenome\util\GitHubUrlParserTest.class
+com\devgenome\service\clone\CloneSimilarityTest.class
+com\devgenome\service\git\ProvenanceServiceTest.class
+com\devgenome\service\jobmatch\JobMatchServiceTest.class

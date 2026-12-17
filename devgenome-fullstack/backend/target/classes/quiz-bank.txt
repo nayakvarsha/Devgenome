@@ -1,0 +1,3 @@
+general|1|What does HTML stand for?|HyperText Markup Language|HighText Machine Language|Hyperlink Tool Language|Home Text Markup Language
+general|2|Which is a NoSQL database?|MongoDB|MySQL|PostgreSQL|SQLite
+general|3|Which sorting algorithm is stable?|Merge sort|Quicksort|Heapsort|Selection sort
